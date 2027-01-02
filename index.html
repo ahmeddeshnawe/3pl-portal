@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>بوابة تغطية المكاتب</title>
+<style>
+:root {
+  --bg:#F4EDE3; --surface:#fff; --border:#e8ddd3; --text:#1a0f0a; --muted:#8a7a70; --text2:#6b5c52;
+  --accent:#FF5900; --hdr:#411517; --ok-bg:#edf7ed; --ok:#2d7a2d; --warn-bg:#fff8e6; --warn:#b07800;
+  --bad-bg:#fef0f0; --bad:#c0392b; --radius:10px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Roboto,sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+[hidden] { display:none !important; }
+button { font-family:inherit; cursor:pointer; }
+.topbar { background:var(--hdr); color:#F4EDE3; padding:.8rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:10px; }
+.logo { width:30px; height:30px; background:var(--accent); border-radius:8px; transform:rotate(-4deg); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; color:#F4EDE3; }
+.brand b { font-size:15px; } .brand small { display:block; font-size:11px; opacity:.6; }
+.bar { height:3px; background:linear-gradient(270deg,var(--accent),#ff8c42,transparent); }
+.wrap { max-width:1000px; margin:0 auto; padding:1rem; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1rem; margin-bottom:.9rem; box-shadow:0 1px 4px rgba(65,21,23,.08); }
+.login { max-width:380px; margin:8vh auto 0; }
+.login h1 { font-size:18px; margin-bottom:.2rem; } .login p { color:var(--text2); font-size:13px; margin-bottom:1rem; }
+label { display:block; font-size:12px; color:var(--text2); margin:.7rem 0 .25rem; font-weight:600; }
+input, select { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius); font-size:14px; background:var(--bg); color:var(--text); font-family:inherit; }
+input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+.btn { background:var(--accent); color:#fff; border:none; border-radius:var(--radius); padding:10px 14px; font-weight:700; font-size:14px; width:100%; margin-top:1rem; }
+.btn:disabled { opacity:.6; cursor:wait; }
+.btn-sm { background:rgba(244,237,227,.14); color:#F4EDE3; border:1px solid rgba(244,237,227,.25); border-radius:8px; padding:5px 11px; font-size:12px; width:auto; margin:0; font-weight:500; }
+.btn-sm:hover { background:var(--accent); border-color:var(--accent); }
+.err { color:var(--bad); font-size:13px; margin-top:.7rem; min-height:18px; }
+.meta { font-size:12px; color:rgba(244,237,227,.65); }
+.tabs { display:flex; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:4px; margin-bottom:.9rem; }
+.tabs button { flex:1; padding:8px 6px; border:none; border-radius:7px; background:transparent; font-size:13px; font-weight:600; color:var(--text2); }
+.tabs button.on { background:var(--accent); color:#fff; }
+.tabs button small { display:block; font-weight:400; font-size:10px; opacity:.8; direction:ltr; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.7rem; margin-bottom:.9rem; }
+.kpi { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:.8rem 1rem; }
+.kpi span { font-size:12px; color:var(--muted); display:block; }
+.kpi b { font-size:24px; display:block; margin-top:2px; } .kpi em { font-style:normal; font-size:12px; font-weight:600; }
+.up { color:var(--ok); } .down { color:var(--bad); } .flat { color:var(--muted); }
+.tablewrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:right; padding:8px 10px; font-size:12px; color:var(--muted); background:var(--bg); border-bottom:1px solid var(--border); white-space:nowrap; }
+td { padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+td.n, th.n { text-align:center; }
+tr:last-child td { border-bottom:none; }
+tfoot td { font-weight:700; background:var(--bg); }
+.pill { display:inline-block; padding:2px 10px; border-radius:20px; font-weight:700; font-size:12px; }
+.p-ok { background:var(--ok-bg); color:var(--ok); } .p-warn { background:var(--warn-bg); color:var(--warn); } .p-bad { background:var(--bad-bg); color:var(--bad); } .p-na { background:#eee; color:#777; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:.8rem; }
+.row select, .row input { width:auto; min-width:140px; flex:1; }
+.chip { display:inline-flex; gap:5px; align-items:center; padding:4px 11px; border:1px solid var(--border); border-radius:20px; background:var(--bg); font-size:12px; cursor:pointer; user-select:none; direction:ltr; }
+.chip.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+.chip input { display:none; }
+.empty { text-align:center; color:var(--muted); padding:2rem 1rem; }
+.legend { font-size:12px; color:var(--muted); margin-top:.6rem; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 10px 0 3px; }
+.sub { font-size:12px; color:var(--text2); margin-bottom:.6rem; }
+.ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+.cell { display:inline-flex; align-items:center; gap:6px; }
+.cp { border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:1px 6px; font-size:12px; line-height:1.5; color:var(--text2); }
+.cp:hover { border-color:var(--accent); color:var(--accent); }
+.cp.done { background:var(--ok-bg); border-color:var(--ok); color:var(--ok); }
+.cp.row-cp { font-size:12px; padding:2px 10px; font-weight:600; }
+a.tel { color:inherit; text-decoration:none; border-bottom:1px dotted var(--muted); }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card login">
+    <div class="brand" style="margin-bottom:1rem;color:var(--text)"><div class="logo">t</div><div><b>بوابة تغطية المكاتب</b></div></div>
+    <h1>تسجيل الدخول</h1>
+    <p>اختار مكتبك واكتب الباسورد عشان تشوف أرقامك.</p>
+    <label for="office">المكتب</label>
+    <select id="office"><option>جاري التحميل…</option></select>
+    <label for="pw">الباسورد</label>
+    <input id="pw" type="password" autocomplete="current-password" dir="ltr">
+    <button class="btn" id="go">اعرض أرقامي</button>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div class="topbar">
+    <div class="brand"><div class="logo">t</div><div><b id="oname" dir="auto"></b><small>بوابة تغطية المكاتب</small></div></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span class="meta" id="updated"></span>
+      <button class="btn-sm" id="refresh">↻ تحديث</button>
+      <button class="btn-sm" id="logout">خروج</button>
+    </div>
+  </div>
+  <div class="bar"></div>
+  <div class="wrap">
+    <div class="tabs" id="days"></div>
+    <div class="tabs" id="views">
+      <button data-v="over" class="on">نسبة التحقيق لكل زون</button>
+      <button data-v="cmp">مقارنة اللقطات</button>
+      <button data-v="riders">الطيارين</button>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+// ── data location: raw.githubusercontent (no Pages build delay), falling back to relative data/ ──
+const BRANCH = 'main';
+const BASES = (() => {
+  const b = ['data/'];
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const repo = location.pathname.split('/').filter(Boolean)[0];
+  if (m && repo) b.unshift(`https://raw.githubusercontent.com/${m[1]}/${repo}/${BRANCH}/data/`);
+  return b;
+})();
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const fmt = n => (typeof n === 'number' && n % 1) ? n.toFixed(1) : String(n);
+const TZ = { timeZone:'Africa/Cairo' };
+const tm = ts => new Date(ts).toLocaleTimeString('en-GB', { ...TZ, hour:'2-digit', minute:'2-digit' });
+const dt = ts => new Date(ts).toLocaleString('en-GB', { ...TZ, day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+const DAY_AR = ['النهارده', 'بكرة', 'بعده'];
+
+async function getJson(name) {
+  let last;
+  for (const b of BASES) {
+    try {
+      const r = await fetch(b + name + '?t=' + Math.floor(Date.now() / 60000), { cache:'no-store' });
+      if (r.ok) return await r.json();
+      last = new Error('HTTP ' + r.status);
+    } catch (e) { last = e; }
+  }
+  throw last;
+}
+
+// ── decrypt (PBKDF2-SHA256 → AES-256-GCM → gunzip) ──
+const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(env, password) {
+  const km  = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:ub64(env.salt), iterations:env.iter, hash:'SHA-256' },
+    km, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+  const buf = await crypto.subtle.decrypt({ name:'AES-GCM', iv:ub64(env.iv) }, key, ub64(env.ct));
+  const ds = new DecompressionStream('gzip');
+  const w = ds.writable.getWriter(); w.write(new Uint8Array(buf)); w.close();
+  return JSON.parse(await new Response(ds.readable).text());
+}
+
+// ── state ──
+const S = { id:null, pw:null, data:null, status:null, day:0, view:'over', sort:'target', sel:null, rf:{ q:'', st:'all', zone:'all' } };
+
+function pctInfo(p) {
+  if (p == null) return { cls:'p-na', txt:'–' };
+  const v = Math.round(p * 100);
+  return { cls: p >= .85 ? 'p-ok' : p >= .60 ? 'p-warn' : 'p-bad', txt: v + '%' };
+}
+const pill = p => { const i = pctInfo(p); return `<span class="pill ${i.cls}">${i.txt}</span>`; };
+const trend = d => d > 0 ? `<span class="up ltr">↑ +${d}</span>` : d < 0 ? `<span class="down ltr">↓ ${d}</span>` : `<span class="flat">ثابت</span>`;
+
+// ── copy helpers ──
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((res, rej) => {
+    const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } t.remove();
+  });
+}
+const cpBtn = (v, title) => v ? `<button class="cp" data-copy="${esc(v)}" title="${esc(title || 'نسخ')}">📋</button>` : '';
+const copyCell = (v, title, cls) => v ? `<span class="cell"><span class="${cls || ''}" dir="auto">${esc(v)}</span>${cpBtn(v, title)}</span>` : '–';
+function phoneCell(p) {
+  if (!p) return '–';
+  const href = 'tel:' + String(p).replace(/[^\d+]/g, '');
+  return `<span class="cell"><a class="tel ltr" href="${esc(href)}">${esc(p)}</a>${cpBtn(p, 'نسخ الرقم')}</span>`;
+}
+
+// ── login ──
+async function loadOffices() {
+  try {
+    const list = await getJson('offices.json');
+    $('office').innerHTML = list.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('');
+  } catch (e) { $('office').innerHTML = '<option>مقدرناش نحمّل قايمة المكاتب</option>'; }
+}
+async function login() {
+  const id = $('office').value, pw = $('pw').value;
+  if (!pw) { $('err').textContent = 'اكتب الباسورد.'; return; }
+  $('go').disabled = true; $('go').textContent = 'جاري التحقق…'; $('err').textContent = '';
+  try {
+    await load(id, pw);
+    $('login').hidden = true; $('app').hidden = false; $('pw').value = '';
+    render();
+  } catch (e) {
+    $('err').textContent = e.name === 'OperationError' ? 'الباسورد غلط.' : 'مقدرناش نحمّل بياناتك. جرّب تاني بعد دقيقة.';
+  }
+  $('go').disabled = false; $('go').textContent = 'اعرض أرقامي';
+}
+async function load(id, pw) {
+  const env = await getJson(id + '.json');
+  S.data = await decrypt(env, pw);
+  S.id = id; S.pw = pw;
+  try { S.status = await getJson('status.json'); } catch (e) { S.status = null; }
+  if (S.day >= S.data.days.length) S.day = 0;
+}
+function logout() { S.pw = null; S.data = null; $('app').hidden = true; $('login').hidden = false; }
+
+// ── render ──
+function render() {
+  const d = S.data; if (!d) return;
+  $('oname').textContent = d.office;
+  $('updated').textContent = 'آخر تحديث ' + dt((S.status && S.status.updatedAt) || d.generated);
+  $('days').innerHTML = d.days.map((x, i) => `<button data-d="${i}" class="${i === S.day ? 'on' : ''}">${DAY_AR[i] || esc(x.label)}<small>${esc(x.date)}</small></button>`).join('');
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === S.view));
+  const day = d.days[S.day];
+  if (!day) { $('content').innerHTML = '<div class="card empty">مفيش بيانات لليوم ده.</div>'; return; }
+  $('content').innerHTML = S.view === 'over' ? viewOver(day) : S.view === 'cmp' ? viewCmp(day) : viewRiders(day);
+  bindView(day);
+}
+
+function totals(zones) {
+  const s = zones.reduce((a, z) => a + z.scheduled, 0), t = zones.reduce((a, z) => a + z.target, 0);
+  return { s, t, p: t > 0 ? s / t : null };
+}
+const legend = '<div class="legend"><span class="dot" style="background:#2eab5f"></span>85% أو أكتر <span class="dot" style="background:#f2b21d"></span>من 60% لـ 84% <span class="dot" style="background:#e0392b"></span>أقل من 60%</div>';
+
+function viewOver(day) {
+  const T = totals(day.zones);
+  const first = day.zones.reduce((a, z) => a + (z.series[0] || 0), 0);
+  const last  = day.zones.reduce((a, z) => a + (z.series[z.series.length - 1] || 0), 0);
+  const dTot = day.stamps.length > 1 ? last - first : null;
+  const zs = [...day.zones];
+  const pc = z => z.target > 0 ? z.scheduled / z.target : null;
+  if (S.sort === 'weak')   zs.sort((a, b) => (pc(a) ?? 9) - (pc(b) ?? 9));
+  if (S.sort === 'strong') zs.sort((a, b) => (pc(b) ?? -1) - (pc(a) ?? -1));
+  if (S.sort === 'name')   zs.sort((a, b) => a.zone.localeCompare(b.zone));
+  const rows = zs.map(z => {
+    const d = z.series.length > 1 ? z.series[z.series.length - 1] - z.series[0] : null;
+    return `<tr><td><b dir="auto">${esc(z.zone)}</b></td><td class="n"><b>${z.scheduled}</b></td><td class="n">${fmt(z.target)}</td><td class="n">${pill(pc(z))}</td><td class="n">${d == null ? '–' : trend(d)}</td></tr>`;
+  }).join('');
+  return `<div class="kpis">
+    <div class="kpi"><span>حاجزين</span><b>${T.s}</b>${dTot != null ? `<em>${trend(dTot)} من <span class="ltr">${tm(day.stamps[0])}</span></em>` : ''}</div>
+    <div class="kpi"><span>التارجت</span><b>${fmt(T.t)}</b></div>
+    <div class="kpi"><span>نسبة تحقيق التارجت</span><b>${pctInfo(T.p).txt}</b>${pill(T.p)}</div>
+    <div class="kpi"><span>عدد الزونات</span><b>${day.zones.length}</b></div></div>
+    <div class="card"><div class="row"><select id="sort">
+      <option value="target">ترتيب: الأكبر تارجت</option><option value="name">ترتيب: أبجدي</option>
+      <option value="weak">ترتيب: الأضعف الأول</option><option value="strong">ترتيب: الأقوى الأول</option></select></div>
+    <div class="tablewrap"><table><thead><tr><th>الزون</th><th class="n">حاجزين</th><th class="n">التارجت</th><th class="n">نسبة التحقيق</th><th class="n">التغيير خلال اليوم</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="5" class="empty">مفيش زونات لليوم ده.</td></tr>'}</tbody>
+    <tfoot><tr><td>الإجمالي</td><td class="n">${T.s}</td><td class="n">${fmt(T.t)}</td><td class="n">${pill(T.p)}</td><td class="n">${dTot == null ? '–' : trend(dTot)}</td></tr></tfoot></table></div>${legend}</div>`;
+}
+
+function autoSel(n) {
+  if (n <= 4) return [...Array(n).keys()];
+  return [...new Set([0, 1, 2, 3].map(i => Math.round(i * (n - 1) / 3)))];
+}
+function viewCmp(day) {
+  const n = day.stamps.length;
+  if (n < 2) return '<div class="card empty">محتاجين لقطتين على الأقل عشان نقارن.<br>ارجع بعد شوية.</div>';
+  if (!S.sel || S.selDay !== S.day) { S.sel = new Set(autoSel(n)); S.selDay = S.day; }
+  const idx = [...S.sel].filter(i => i < n).sort((a, b) => a - b);
+  const chips = day.stamps.map((t, i) => `<label class="chip ${S.sel.has(i) ? 'on' : ''}"><input type="checkbox" data-i="${i}" ${S.sel.has(i) ? 'checked' : ''}>${tm(t)}</label>`).join('');
+  if (idx.length < 2) return `<div class="card"><div class="sub">اختار لقطتين على الأقل (لحد 6). آخر لقطة هي الحالية.</div><div class="row">${chips}</div></div>`;
+  const L = idx.length - 1;
+  const head = idx.map(i => `<th class="n"><span class="ltr">${tm(day.stamps[i])}</span></th>`).join('');
+  const zs = [...day.zones].sort((a, b) => b.target - a.target);
+  const rows = zs.map(z => {
+    const v = idx.map(i => z.series[i] || 0);
+    const p = z.target > 0 ? v[L] / z.target : null;
+    return `<tr><td><b dir="auto">${esc(z.zone)}</b></td><td class="n">${fmt(z.target)}</td>${v.map(x => `<td class="n">${x}</td>`).join('')}<td class="n">${pill(p)}</td><td class="n">${trend(v[L] - v[0])}</td></tr>`;
+  }).join('');
+  const tv = idx.map(i => zs.reduce((a, z) => a + (z.series[i] || 0), 0));
+  const tt = zs.reduce((a, z) => a + z.target, 0);
+  return `<div class="card"><div class="sub">اختار من 2 لـ 6 لقطات للمقارنة. آخر واحدة هي "الحالية".</div><div class="row">${chips}</div>
+    <div class="tablewrap"><table><thead><tr><th>الزون</th><th class="n">التارجت</th>${head}<th class="n">النسبة الحالية</th><th class="n">التغيّر</th></tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td>الإجمالي</td><td class="n">${fmt(tt)}</td>${tv.map(x => `<td class="n">${x}</td>`).join('')}<td class="n">${pill(tt > 0 ? tv[L] / tt : null)}</td><td class="n">${trend(tv[L] - tv[0])}</td></tr></tfoot></table></div>${legend}</div>`;
+}
+
+function filteredRiders(day) {
+  const q = S.rf.q.trim().toLowerCase();
+  return day.riders.filter(r =>
+    (S.rf.st === 'all' || (S.rf.st === 'yes') === r.scheduled) &&
+    (S.rf.zone === 'all' || r.zone === S.rf.zone) &&
+    (!q || (r.name + ' ' + r.id + ' ' + (r.phone || '')).toLowerCase().includes(q)));
+}
+const riderLine = r => [r.name, r.id, r.phone, r.zone, r.scheduled ? 'حاجز' : 'مش حاجز', r.lastShift ? 'آخر شيفت: ' + r.lastShift : ''].filter(Boolean).join(' - ');
+
+function viewRiders(day) {
+  const all = day.riders, sch = all.filter(r => r.scheduled).length;
+  const zones = [...new Set(all.map(r => r.zone))].sort();
+  const list = filteredRiders(day);
+  const rows = list.slice(0, 500).map((r, i) => `<tr><td>${copyCell(r.id, 'نسخ الكود', 'ltr')}</td><td>${copyCell(r.name, 'نسخ الاسم')}</td><td>${phoneCell(r.phone)}</td>
+    <td dir="auto">${esc(r.zone)}</td>
+    <td class="n"><span class="pill ${r.scheduled ? 'p-ok' : 'p-na'}">${r.scheduled ? 'حاجز' : 'مش حاجز'}</span></td>
+    <td>${r.lastShift ? `<span class="ltr">${esc(r.lastShift)}</span>` : '–'}</td>
+    <td class="n"><button class="cp row-cp" data-i="${i}" title="نسخ بيانات الطيار كلها">📋 نسخ الكل</button></td></tr>`).join('');
+  return `<div class="kpis"><div class="kpi"><span>عدد الطيارين</span><b>${all.length}</b></div>
+    <div class="kpi"><span>حاجزين</span><b>${sch}</b></div><div class="kpi"><span>مش حاجزين</span><b>${all.length - sch}</b></div></div>
+    <div class="card"><div class="row">
+      <input id="rq" placeholder="ابحث بالاسم أو الكود أو التليفون…" value="${esc(S.rf.q)}">
+      <select id="rst"><option value="all">كل الطيارين</option><option value="yes" ${S.rf.st === 'yes' ? 'selected' : ''}>حاجزين</option><option value="no" ${S.rf.st === 'no' ? 'selected' : ''}>مش حاجزين</option></select>
+      <select id="rzone"><option value="all">كل الزونات</option>${zones.map(z => `<option ${S.rf.zone === z ? 'selected' : ''}>${esc(z)}</option>`).join('')}</select>
+      <button class="btn-sm" id="csv" style="background:var(--accent);border-color:var(--accent)">⬇ تحميل CSV</button></div>
+    <div class="sub">${list.length} طيار${list.length > 500 ? ' — بيعرض أول 500 بس (استخدم الفلاتر أو حمّل CSV)' : ''}</div>
+    <div class="tablewrap"><table><thead><tr><th>الكود</th><th>الاسم</th><th>رقم التليفون</th><th>الزون</th><th class="n">الحالة</th><th>آخر شيفت</th><th class="n"></th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="7" class="empty">مفيش طيارين مطابقين.</td></tr>'}</tbody></table></div></div>`;
+}
+
+function flash(btn) {
+  const o = btn.textContent; btn.classList.add('done'); btn.textContent = '✓';
+  setTimeout(() => { btn.classList.remove('done'); btn.textContent = o; }, 1200);
+}
+
+function bindView(day) {
+  const s = $('sort'); if (s) { s.value = S.sort; s.onchange = () => { S.sort = s.value; render(); }; }
+  document.querySelectorAll('.chip input[data-i]').forEach(c => c.onchange = () => {
+    const i = +c.dataset.i;
+    if (c.checked) { if (S.sel.size >= 6) { c.checked = false; return; } S.sel.add(i); } else S.sel.delete(i);
+    render();
+  });
+  const rq = $('rq');
+  if (rq) {
+    rq.oninput = () => { S.rf.q = rq.value; const p = rq.selectionStart; render(); const n = $('rq'); n.focus(); n.setSelectionRange(p, p); };
+    $('rst').onchange = e => { S.rf.st = e.target.value; render(); };
+    $('rzone').onchange = e => { S.rf.zone = e.target.value; render(); };
+    const shown = filteredRiders(day).slice(0, 500);
+    document.querySelectorAll('.cp.row-cp').forEach(b => b.onclick = () => copyText(riderLine(shown[+b.dataset.i])).then(() => flash(b)).catch(() => {}));
+    $('csv').onclick = () => {
+      const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = ['الكود,الاسم,رقم التليفون,الزون,الحالة,آخر شيفت', ...filteredRiders(day).map(r => [r.id, r.name, r.phone, r.zone, r.scheduled ? 'حاجز' : 'مش حاجز', r.lastShift].map(q).join(','))];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type:'text/csv' }));
+      a.download = `riders-${day.date}.csv`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+  }
+  document.querySelectorAll('.cp[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy).then(() => flash(b)).catch(() => {}));
+}
+
+// ── events ──
+$('go').onclick = login;
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('logout').onclick = logout;
+$('refresh').onclick = async () => { const b = $('refresh'); b.textContent = '…'; try { await load(S.id, S.pw); render(); } catch (e) {} b.textContent = '↻ تحديث'; };
+$('days').onclick = e => { const b = e.target.closest('button'); if (b) { S.day = +b.dataset.d; S.sel = null; render(); } };
+$('views').onclick = e => { const b = e.target.closest('button'); if (b) { S.view = b.dataset.v; render(); } };
+setInterval(async () => { if (S.pw && !document.hidden) { try { await load(S.id, S.pw); render(); } catch (e) {} } }, 5 * 60 * 1000);
+loadOffices();
+</script>
+</body>
+</html>
